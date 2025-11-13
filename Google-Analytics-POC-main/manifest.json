@@ -1,0 +1,65 @@
+ {
+	"_version": "1.15.0",
+	"sap.app": {
+		"id": "com.ranpak.sap.CustomAnalyticsUpdates",
+		"type": "card",
+		"title": "Custom Analytics",
+		"subTitle": "",
+		"applicationVersion": {
+			"version": "1.0.4"
+		},
+        "dataSources": {
+			"mainService": {
+                "uri": "/northwind/v2/northwind/northwind.svc/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+		}
+
+	},
+	"sap.ui": {
+		"technology": "UI5",
+        "deviceTypes": {"desktop": true, "phone": true, "tablet": true},
+		"icons": {
+			"icon": "sap-icon://technical-object"
+		}
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "com.ranpak.sap.CustomAnalyticsUpdates.View",
+			"type": "XML",
+			"async": true,
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.38",
+			"libs": {
+				"sap.m": {}
+			}
+		},
+		"models": {
+			"northwindModel": {
+                "dataSource": "mainService",
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "preload": true,
+                "settings": {
+                    "defaultBindingMode": "TwoWay"
+                }
+            }
+		}
+	},
+	"sap.card": {
+		"type": "Component",
+        "designtime": "dt/configuration",
+		"header": {
+			"title": "Visit our workshop"
+		}
+	},
+    "sap.platform.mobilecards": {
+        "compatible": false
+    }
+}
